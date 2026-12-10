@@ -231,12 +231,21 @@
 //说明
 - (IBAction)complainClick:(UIButton *)sender {
     
-    UIAlertController *alertControll = [UIAlertController alertControllerWithTitle:@"手电筒" message:@"本软件是一款手电筒软件，还可以打开闪光灯，出现闪光灯闪烁效果！！" preferredStyle:UIAlertControllerStyleActionSheet];
-//    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
-    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"好的" style:UIAlertActionStyleDefault handler:nil];
-//    [alertControll addAction:cancelAction];
-    [alertControll addAction:okAction];
-    [self presentViewController:alertControll animated:YES completion:nil];
+    //可以设置到appDelegate，默认相对除安全区居中
+//    [CSToastManager setCenterInSafeArea:YES];
+
+//    [CMMThirdPart toastWith:@"手电筒手电筒"];
+    
+//    [CMMThirdPart toastImage:@"BtnOn" str:@"toastImage"];
+//    
+    [CMMThirdPart toastImage:@"BtnOn" str:@"操作成功" position:CSToastPositionCenter iconPosition:NO]; // 图标在前
+
+//    UIAlertController *alertControll = [UIAlertController alertControllerWithTitle:@"手电筒" message:@"本软件是一款手电筒软件，还可以打开闪光灯，出现闪光灯闪烁效果！！" preferredStyle:UIAlertControllerStyleActionSheet];
+////    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
+//    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"好的" style:UIAlertActionStyleDefault handler:nil];
+////    [alertControll addAction:cancelAction];
+//    [alertControll addAction:okAction];
+//    [self presentViewController:alertControll animated:YES completion:nil];
 }
 
 - (void)didReceiveMemoryWarning {

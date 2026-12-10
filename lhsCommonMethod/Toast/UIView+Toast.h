@@ -443,4 +443,22 @@ extern const NSString * CSToastPositionBottom;
  */
 + (id)defaultPosition;
 
+/**
+ Sets whether toast views should be centered relative to safe area horizontally.
+ When `YES`, toast views will be horizontally centered within the safe area.
+ When `NO`, toast views will be horizontally centered within the entire view bounds.
+ Default is `YES`.
+ 
+ @param centerInSafeArea YES to center in safe area, NO to center in full view
+ */
++ (void)setCenterInSafeArea:(BOOL)centerInSafeArea;
+
+/**
+ Returns whether toast views are centered relative to safe area horizontally.
+ Default is `YES`.
+ 
+ @return BOOL YES if centered in safe area, NO if centered in full view
+ */
++ (BOOL)isCenterInSafeArea;
+
 @end

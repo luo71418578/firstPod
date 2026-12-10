@@ -95,14 +95,24 @@
 }
 
 + (void)toastImage:(NSString *)image str:(NSString *)str position:(id)position{
+    // 默认图标在文字前
+    [self toastImage:image str:str position:position iconBeforeText:YES];
+}
+
++ (void)toastImage:(NSString *)image str:(NSString *)str position:(id)position iconBeforeText:(BOOL)iconBeforeText{
     
     UIView *customToast = [self customToastViewWithMessage:str
-                                                      icon:[UIImage imageNamed:image]];
+                                                      icon:[UIImage imageNamed:image]
+                                            iconBeforeText:iconBeforeText];
     // 用Toast的show方法显示自定义视图
     [[CMMUtility currentWindow] showToast:customToast duration:2.0 position:position completion:nil];
 }
 
 + (UIView *)customToastViewWithMessage:(NSString *)message icon:(UIImage *)icon {
+    return [self customToastViewWithMessage:message icon:icon iconBeforeText:YES];
+}
+
++ (UIView *)customToastViewWithMessage:(NSString *)message icon:(UIImage *)icon iconBeforeText:(BOOL)iconBeforeText {
     // 以当前 window 宽度为准（iPad 分屏下 window 宽度 ≠ 屏幕宽度），并加绝对上限避免大屏拉得过宽
     CGFloat hostWidth = [CMMUtility currentWindow].bounds.size.width;
     CGFloat maxToastWidth = MIN(hostWidth - 80, 400.f);
@@ -144,8 +154,18 @@
     CGFloat iconY = (toastHeight - iconView.bounds.size.height) / 2;
     CGFloat labelY = (toastHeight - label.bounds.size.height) / 2;
 
-    iconView.frame = CGRectMake(12, iconY, 20, iconView.bounds.size.height);
-    label.frame = CGRectMake(CGRectGetMaxX(iconView.frame) + 8, labelY, label.bounds.size.width, label.bounds.size.height);
+    if (iconBeforeText) {
+        // 图标在文字前（左侧）
+        iconView.frame = CGRectMake(12, iconY, 20, iconView.bounds.size.height);
+        label.frame = CGRectMake(CGRectGetMaxX(iconView.frame) + 8, labelY, label.bounds.size.width, label.bounds.size.height);
+    } else {
+        // 图标在文字后（右侧）
+        label.frame = CGRectMake(12, labelY, label.bounds.size.width, label.bounds.size.height);
+        iconView.frame = CGRectMake(CGRectGetMaxX(label.frame) + 8, iconY, 20, iconView.bounds.size.height);
+        // 重新计算toast宽度
+        toastWidth = MIN(maxToastWidth, 12 + label.bounds.size.width + 8 + 20 + 12);
+        toastView.frame = CGRectMake(0, 0, toastWidth, toastHeight);
+    }
 
     [toastView addSubview:iconView];
     [toastView addSubview:label];

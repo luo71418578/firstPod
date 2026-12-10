@@ -441,18 +441,31 @@ static const NSString * CSToastQueueKey             = @"CSToastQueueKey";
     CGFloat topPadding = style.verticalPadding + safeInsets.top;
     CGFloat bottomPadding = style.verticalPadding + safeInsets.bottom;
     
+    // 根据配置决定是否使用安全区居中
+    CGFloat centerX;
+    if ([CSToastManager isCenterInSafeArea]) {
+        // 计算安全区的宽度和水平中心点
+        CGFloat safeAreaWidth = self.bounds.size.width - safeInsets.left - safeInsets.right;
+        centerX = safeInsets.left + safeAreaWidth / 2.0;
+    } else {
+        // 使用整个view的中心点
+        centerX = self.bounds.size.width / 2.0;
+    }
+    
     if([point isKindOfClass:[NSString class]]) {
         if([point caseInsensitiveCompare:CSToastPositionTop] == NSOrderedSame) {
-            return CGPointMake(self.bounds.size.width / 2.0, (toast.frame.size.height / 2.0) + topPadding);
+            return CGPointMake(centerX, (toast.frame.size.height / 2.0) + topPadding);
         } else if([point caseInsensitiveCompare:CSToastPositionCenter] == NSOrderedSame) {
-            return CGPointMake(self.bounds.size.width / 2.0, self.bounds.size.height / 2.0);
+            return CGPointMake(centerX, self.bounds.size.height / 2.0);
         }
     } else if ([point isKindOfClass:[NSValue class]]) {
-        return [point CGPointValue];
+        CGPoint originalPoint = [point CGPointValue];
+        // 对于自定义的CGPoint，保持原有的Y坐标，但X坐标根据配置决定
+        return CGPointMake(centerX, originalPoint.y);
     }
     
     // default to bottom
-    return CGPointMake(self.bounds.size.width / 2.0, (self.bounds.size.height - (toast.frame.size.height / 2.0)) - bottomPadding);
+    return CGPointMake(centerX, (self.bounds.size.height - (toast.frame.size.height / 2.0)) - bottomPadding);
 }
 
 @end
@@ -510,6 +523,7 @@ static const NSString * CSToastQueueKey             = @"CSToastQueueKey";
 @property (assign, nonatomic, getter=isQueueEnabled) BOOL queueEnabled;
 @property (assign, nonatomic) NSTimeInterval defaultDuration;
 @property (strong, nonatomic) id defaultPosition;
+@property (assign, nonatomic, getter=isCenterInSafeArea) BOOL centerInSafeArea;
 
 @end
 
@@ -535,6 +549,7 @@ static const NSString * CSToastQueueKey             = @"CSToastQueueKey";
         self.queueEnabled = NO;
         self.defaultDuration = 3.0;
         self.defaultPosition = CSToastPositionBottom;
+        self.centerInSafeArea = YES; // 默认相对安全区居中
     }
     return self;
 }
@@ -581,6 +596,14 @@ static const NSString * CSToastQueueKey             = @"CSToastQueueKey";
 
 + (id)defaultPosition {
     return [[self sharedManager] defaultPosition];
+}
+
++ (void)setCenterInSafeArea:(BOOL)centerInSafeArea {
+    [[self sharedManager] setCenterInSafeArea:centerInSafeArea];
+}
+
++ (BOOL)isCenterInSafeArea {
+    return [[self sharedManager] isCenterInSafeArea];
 }
 
 @end

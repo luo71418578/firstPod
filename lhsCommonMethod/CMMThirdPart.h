@@ -22,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 // toast Image+文字
 + (void)toastImage:(NSString *)image str:(NSString *)str;
 + (void)toastImage:(NSString *)image str:(NSString *)str position:(id)position;
++ (void)toastImage:(NSString *)image str:(NSString *)str position:(id)position iconBeforeText:(BOOL)iconBeforeText;
 
 
 
